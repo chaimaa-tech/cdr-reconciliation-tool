@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7f9fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .error {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #ffe5e5;
+            color: #d60000;
+            border: 1px solid #d60000;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo Tunisie Telecom" style="display:block; margin:auto; width: 100px; height: auto; margin-bottom: 20px;">
+        <h2>Se connecter</h2>
+        <form method="POST" action="/login">
+            <label>Nom d'utilisateur :</label>
+            <input type="text" name="username" required>
+
+            <label>Mot de passe :</label>
+            <input type="password" name="password" required>
+
+            <button type="submit">Connexion</button>
+        </form>
+
+        {% if error %}
+        <div class="error" id="errorDiv">
+            {{ error }}
+        </div>
+        {% endif %}
+    </div>
+    <script>
+            
+        setTimeout(() => {
+            const errorDiv = document.getElementById('errorDiv');
+            if (errorDiv) {
+                errorDiv.style.display = 'none';
+                }
+            }, 3000);
+    </script>
+</body>
+</html>
+
+

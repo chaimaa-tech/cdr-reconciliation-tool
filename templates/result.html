@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <title>Résultats de la comparaison des CDRs</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background-color: #f2f2f2; }
+        h2 { color: #333; }
+        .diffs { background-color: #ffe6e6; }
+    </style>
+</head>
+<body>
+    <h1>Rapport de comparaison des CDRs</h1>
+
+    <p><strong>Nombre de CDRs communs :</strong> {{ nb_communs }}</p>
+    <p><strong>Nombre de CDRs différents :</strong> {{ nb_differents }}</p>
+    <p><strong>Nombre de CDRs présents seulement dans TT :</strong> {{ nb_seuls_tt }}</p>
+    <p><strong>Nombre de CDRs présents seulement dans opérateur :</strong> {{ nb_seuls_op }}</p>
+
+    <h2>Exemples de différences (premiers 5)</h2>
+
+    {% if differents %}
+    <table>
+        <thead>
+            <tr>
+                <th>Caller Number</th>
+                <th>Called Number</th>
+                <th>Champ</th>
+                <th>Valeur TT</th>
+                <th>Valeur Opérateur</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for diff in differents %}
+                {% for champ, valeurs in diff.diffs.items() %}
+                <tr class="diffs">
+                    <td>{{ diff.cdr_tt.caller_number }}</td>
+                    <td>{{ diff.cdr_tt.called_number }}</td>
+                    <td>{{ champ }}</td>
+                    <td>{{ valeurs[0] }}</td>
+                    <td>{{ valeurs[1] }}</td>
+                </tr>
+                {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Aucune différence trouvée.</p>
+    {% endif %}
+</body>
+</html>

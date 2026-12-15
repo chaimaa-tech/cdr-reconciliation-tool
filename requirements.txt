@@ -1,0 +1,9 @@
+
+Flask
+Flask-SQLAlchemy
+SQLAlchemy
+PyMySQL
+pandas
+openpyxl
+xlrd
+fpdf2

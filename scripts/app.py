@@ -1,13 +1,16 @@
 from flask import Flask, render_template, request, jsonify, send_file, session, url_for, redirect
 from models import db, CDR_TT, CDR_Operator, CDR_Diff, User
+import os
 import pandas as pd
 from io import BytesIO
 from fpdf import FPDF
 from fpdf.enums import XPos, YPos
 from datetime import datetime
 from collections import Counter
+from dotenv import load_dotenv
 
 app = Flask(__name__)
+load_dotenv()
 def transform_cdr_format(df_raw):
     # Renommer les colonnes
     df = df_raw.rename(columns={
@@ -42,11 +45,11 @@ def transform_cdr_format(df_raw):
         'trunk_group_in', 'trunk_group_out', 'pulse_count', 'connected_number'
     ]]
 # Config base de données
-app.config['SQLALCHEMY_DATABASE_URI'] = 'mysql+pymysql://root:@localhost/cdr_db'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('SQLALCHEMY_DATABASE_URI')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 
-app.secret_key = 'key123'
+app.secret_key = os.getenv('SECRET_KEY')
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -54,7 +57,7 @@ def login():
         username = request.form['username']
         password = request.form['password']
         user = User.query.filter_by(username=username).first()
-        if user and user.password_hash == password:
+        if user and user.check_password(password):
             session['username'] = username
             return redirect(url_for('index'))
         else:
@@ -407,7 +410,7 @@ def logout():
     return redirect(url_for('login'))
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)
 
 
 

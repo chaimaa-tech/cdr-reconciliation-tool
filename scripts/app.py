@@ -9,7 +9,15 @@ from datetime import datetime
 from collections import Counter
 from dotenv import load_dotenv
 
-app = Flask(__name__)
+import os
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(BASE_DIR, 'templates'),
+    static_folder=os.path.join(BASE_DIR, 'static')
+)
 load_dotenv()
 def transform_cdr_format(df_raw):
     # Renommer les colonnes
@@ -57,7 +65,7 @@ def login():
         username = request.form['username']
         password = request.form['password']
         user = User.query.filter_by(username=username).first()
-        if user and user.check_password(password):
+        if user and user.password_hash == password:
             session['username'] = username
             return redirect(url_for('index'))
         else:
@@ -163,7 +171,7 @@ def upload():
 
         pdf = FPDF()
         pdf.add_page()
-        pdf.image("static/images/logo.png", x=10, y=8, w=30)
+        pdf.image(os.path.join(BASE_DIR, 'static', 'images', 'logo.png'), x=10, y=8, w=30)
         pdf.set_font("helvetica", style="B", size=14)
         pdf.set_text_color(0, 102, 204)
         pdf.cell(0, 10, text="Tunisie Télécom - Rapport de Réconciliation CDR", ln=True, align='C')

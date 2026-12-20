@@ -8,6 +8,7 @@ __pycache__/
 venv/
 env/
 .venv/
+cdr/
 
 # Environment variables and secrets
 .env
@@ -20,6 +21,10 @@ env/
 
 # Logs
 *.log
+
+# Documentation and test files (if you don't want them on GitHub)
+docs/
+data/
 
 # Temporary files
 *.tmp

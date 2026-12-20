@@ -4,7 +4,6 @@ A beginner-levelweb-based CDR (Call Detail Record) reconciliation application de
 
 The application automates the comparison of call records exchanged between Tunisie Telecom and another telecommunications operator. It processes Excel files, identifies matching records and discrepancies, stores the results in a MySQL database, and generates PDF reconciliation reports with graphical summaries.
 
-
 ### Context
 
 This was my first internship project, where I gained initial hands-on experience with data manipulation, database operations, and building a simple application around a real-world data processing task.
@@ -69,6 +68,46 @@ The application follows these steps:
 10. Reconciliation statistics are displayed through the web interface.
 11. A PDF report is generated and made available for download.
 
+## System Design and UML Diagrams
+
+The following UML diagrams illustrate the structure and functionality of the application.
+
+### 1. Class Diagram (Diagramme de classes)
+
+Illustrates the main classes and their relationships, including CDR records, detected discrepancies, and application users.
+
+![Class Diagram](diagrammes/diagramme_classe.png)
+
+### 2. Use Case Diagram (Diagramme de cas d'utilisation)
+
+Illustrates the interactions between the user and the application, including authentication, uploading CDR files, launching reconciliation, viewing results, and downloading reports.
+
+![Use Case Diagram](diagrammes/diagramme_cas_utilisation.png)
+
+### 3. Activity Diagram (Diagramme d'activités)
+
+Illustrates the main workflow of the reconciliation process, from file upload and data processing to comparison, result generation, and PDF reporting.
+
+![Activity Diagram](diagrammes/diagramme_activite.png)
+
+## Application Screenshots
+
+### Login Page
+
+The application provides a login interface for authenticated access to the CDR reconciliation system
+
+![1797761681366](image/README/1797761681366.png)
+
+### Home Page – CDR Reconciliation Dashboard
+
+The home page allows users to upload the two operators' CDR Excel files, select a date range, and launch the reconciliation process. It also displays comparison statistics, discrepancies, and graphical visualizations of the results.
+
+![1797761694132](image/README/1797761694132.png)
+
+## Database – PHP MyAdmin example
+
+![1797761762907](image/README/1797761762907.png)
+
 ## Data Comparison
 
 Once two records are matched, the application compares their attributes, including:
@@ -99,6 +138,8 @@ A bar chart showing the number of detected discrepancies for each CDR field.
 
 This helps identify which attributes contain the most inconsistencies.
 
+![1797761555034](image/README/1797761555034.png)
+
 ### 2. Reconciliation Distribution
 
 A pie chart showing the percentage distribution of:
@@ -110,6 +151,20 @@ A pie chart showing the percentage distribution of:
 
 These visualizations provide an overview of the reconciliation results.
 
+![1797761578989](image/README/1797761578989.png)
+
+### 3.Reconciliation Results
+
+After comparing the two CDR datasets, the application displays a summary of the reconciliation results, followed by examples of detected discrepancies.
+
+**Example results:**
+
+**NB:** Phone numbers have been hidden to protect sensitive information.
+
+![1797762294395](image/README/1797762294395.png)
+
+A PDF report containing the reconciliation results can also be downloaded directly from the application.
+
 ## PDF Reporting
 
 After the comparison process, the application generates a downloadable PDF report containing:
@@ -120,6 +175,10 @@ After the comparison process, the application generates a downloadable PDF repor
 - Records found only in the TT dataset.
 - Records found only in the other operator's dataset.
 - The responsible application user.
+
+![1797762512735](image/README/1797762512735.png)
+
+**NB:** Phone numbers have been hidden to protect sensitive information.
 
 ## Database Structure
 
@@ -184,6 +243,8 @@ cdr-reconciliation/
         └── logo.png
 ```
 
+
+
 ## Getting Started
 
 ### Prerequisites
@@ -195,28 +256,28 @@ cdr-reconciliation/
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
-cd cdr-reconciliation
+git clone https://github.com/chaimaa-tech/cdr-reconciliation-tool.git
+cd cdr-reconciliation-tool
 ```
 
 ### 2. Create a virtual environment
 
 ```bash
-python -m venv venv
+python -m venv cdr
 ```
 
 Activate it:
 
-**Windows:**
+**Windows (PowerShell):**
 
-```bash
-venv\Scripts\activate
+```powershell
+.\cdr\Scripts\Activate.ps1
 ```
 
 **Linux / macOS:**
 
 ```bash
-source venv/bin/activate
+source cdr/bin/activate
 ```
 
 ### 3. Install dependencies
@@ -233,20 +294,47 @@ Start your MySQL server and create the database:
 CREATE DATABASE cdr_db;
 ```
 
-Configure the database connection using your local MySQL credentials.
+Configure your local database connection and application settings using the environment variables documented in `.env.example`.
 
-The current application configuration uses:
 
-```text
-mysql+pymysql://root:@localhost/cdr_db
+### 5. Configure environment variables
+
+Create a local `.env` file from the example provided:
+
+**Windows (PowerShell):**
+
+```powershell
+copy .env.example .env
 ```
 
-Do not use production credentials in the source code. Configure secrets through environment variables before deployment.
-
-### 5. Run the application
+**Linux / macOS:**
 
 ```bash
-python app.py
+cp .env.example .env
+```
+
+Open the `.env` file and replace the placeholder values with your own configuration, including your MySQL database credentials and application settings.
+
+**Important:** Do not commit your `.env` file to GitHub, as it may contain sensitive information. The `.env.example` file should contain placeholders only.
+
+**Note:** The database must exist before starting the application. The application creates its tables automatically when it starts, provided the database connection is successful.
+
+### 5. Launch the application
+
+**Windows:**
+
+Double-click `run_app.bat` from the project folder.
+
+Alternatively, activate the virtual environment and run:
+
+```bash
+python scripts/app.py
+```
+
+**Linux / macOS:**
+
+```bash
+python scripts/app.py
 ```
 
 Open your browser and navigate to:
@@ -255,7 +343,11 @@ Open your browser and navigate to:
 http://127.0.0.1:5000
 ```
 
-The application creates the database tables automatically when it starts, provided the database already exists and the connection is successful.
+### 6. Log in
+
+Use an existing application account to access the CDR reconciliation interface.
+
+**Important:** The repository does not include real operator CDR data or database credentials. Use your own MySQL configuration and anonymized or synthetic test files when testing the application.
 
 ## Usage
 

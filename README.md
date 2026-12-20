@@ -76,19 +76,19 @@ The following UML diagrams illustrate the structure and functionality of the app
 
 Illustrates the main classes and their relationships, including CDR records, detected discrepancies, and application users.
 
-![Class Diagram](diagrammes/diagramme_classe.png)
+![Class Diagram](diagrams/diagramme_classe.png)
 
 ### 2. Use Case Diagram (Diagramme de cas d'utilisation)
 
 Illustrates the interactions between the user and the application, including authentication, uploading CDR files, launching reconciliation, viewing results, and downloading reports.
 
-![Use Case Diagram](diagrammes/diagramme_cas_utilisation.png)
+![Use Case Diagram](diagrams/diagramme_cas_utilisation.png)
 
 ### 3. Activity Diagram (Diagramme d'activités)
 
 Illustrates the main workflow of the reconciliation process, from file upload and data processing to comparison, result generation, and PDF reporting.
 
-![Activity Diagram](diagrammes/diagramme_activite.png)
+![Activity Diagram](diagrams/diagramme_activite.png)
 
 ## Application Screenshots
 
@@ -242,7 +242,6 @@ cdr-reconciliation/
     └── images/
         └── logo.png
 ```
-
 
 ## Getting Started
 

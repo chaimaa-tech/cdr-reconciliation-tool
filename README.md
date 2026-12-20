@@ -244,14 +244,14 @@ cdr-reconciliation/
 ```
 
 
-
 ## Getting Started
 
 ### Prerequisites
 
 - Python 3.9 or later
-- MySQL Server
+- XAMPP (including Apache and MySQL)
 - pip
+- Git
 
 ### 1. Clone the repository
 
@@ -260,7 +260,19 @@ git clone https://github.com/chaimaa-tech/cdr-reconciliation-tool.git
 cd cdr-reconciliation-tool
 ```
 
-### 2. Create a virtual environment
+### 2. Start the local servers
+
+This application uses MySQL for database management.
+
+If you are using XAMPP:
+
+1. Open the XAMPP Control Panel.
+2. Start **Apache**.
+3. Start **MySQL**.
+
+Make sure both services are running before launching the application.
+
+### 3. Create a virtual environment
 
 ```bash
 python -m venv cdr
@@ -280,22 +292,11 @@ Activate it:
 source cdr/bin/activate
 ```
 
-### 3. Install dependencies
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
-
-### 4. Configure the database
-
-Start your MySQL server and create the database:
-
-```sql
-CREATE DATABASE cdr_db;
-```
-
-Configure your local database connection and application settings using the environment variables documented in `.env.example`.
-
 
 ### 5. Configure environment variables
 
@@ -317,9 +318,21 @@ Open the `.env` file and replace the placeholder values with your own configurat
 
 **Important:** Do not commit your `.env` file to GitHub, as it may contain sensitive information. The `.env.example` file should contain placeholders only.
 
+### 6. Configure the database
+
+Open phpMyAdmin (usually available at `http://localhost/phpmyadmin`) or connect to MySQL using your preferred database tool.
+
+Create the application database:
+
+```sql
+CREATE DATABASE cdr_db;
+```
+
+Make sure the database name and credentials in your `.env` file match your MySQL configuration.
+
 **Note:** The database must exist before starting the application. The application creates its tables automatically when it starts, provided the database connection is successful.
 
-### 5. Launch the application
+### 7. Launch the application
 
 **Windows:**
 
@@ -343,11 +356,11 @@ Open your browser and navigate to:
 http://127.0.0.1:5000
 ```
 
-### 6. Log in
+### 8. Log in
 
 Use an existing application account to access the CDR reconciliation interface.
 
-**Important:** The repository does not include real operator CDR data or database credentials. Use your own MySQL configuration and anonymized or synthetic test files when testing the application.
+( add the accounts in users table in the database to be able to login)
 
 ## Usage
 
@@ -358,6 +371,17 @@ Use an existing application account to access the CDR reconciliation interface.
 5. Submit the files for processing.
 6. Review the comparison statistics and graphical visualizations.
 7. Download the generated PDF report.
+
+### Synthetic Test Data
+
+The repository includes two synthetic Excel files in the `test data/` folder:
+
+- `tt_sample.xlsx` – Synthetic Tunisie Telecom CDR data.
+- `op_sample.xlsx` – Synthetic data from the other operator.
+
+These files can be used to test the reconciliation process without requiring real operator CDR data.
+
+**Important:** The sample files contain fictional data and are provided for testing purposes only. The repository does not include real operator CDR records or database credentials.
 
 ## Acknowledgements
 
